@@ -398,19 +398,22 @@ SCENES = {
 PANELS = [
     dict(num=1, scene="spain", loc="MADRID, SPAIN · ELECTION", color=(43, 76, 126),
          head="Spain's right wins; Sánchez concedes",
-         body="PP 132, Vox 52, PSOE 116; the right bloc holds 186 of 350. Ends eight years of Socialist rule.",
+         body="PP 132, Vox 52, PSOE 116; right bloc 186 of 350, with UPN's 2 seats.",
+         why="Ends eight years of Socialist rule.",
          src="Interior Ministry · Reuters", sure="OFFICIAL", tag="186 OF 350"),
     dict(num=2, scene="hormuz", loc="STRAIT OF HORMUZ · SHIPPING", color=(140, 90, 43),
          head="Iran says two tankers hit mines in Hormuz",
-         body="A supertanker with 2M+ barrels blew up north of Khasab; a second caught fire. Unverified.",
+         body="Two tankers hit mines; a 2M-barrel supertanker blew up.",
+         why="The Gulf's only outlet to the sea.",
          src="IRGC · Tasnim · Reuters", sure="CLAIM", tag="2 TANKERS · CLAIM"),
     dict(num=3, scene="kyiv", loc="KYIV · WAR & DIPLOMACY", color=(43, 76, 126),
          head="Zelensky: ready for a truce on the current line",
-         body="Stop where we stand, then talk, he tells Al Jazeera. Russia sent 140 drones; 101 were downed.",
+         body="Stop where we stand, then talk. 140 drones overnight; 101 downed.",
+         why="Kyiv's first offer of a freeze.",
          src="Al Jazeera · Ukraine Air Force", sure="CONFIRMED", tag="TRUCE OFFER"),
     dict(num=4, scene="taipei", loc="TAIPEI, TAIWAN · ELECTION", color=(150, 60, 120),
          head="Final count: KMT keeps Taipei, DPP doubles up",
-         body="KMT 11 of 22 posts, DPP 10; Chiang holds Taipei. The nuclear referendum passes, 7,434,677 yes.",
+         body="Count confirmed Sunday: KMT 11 of 22, DPP 10. Nuclear vote passes, 7,434,677 yes.",
          src="CEC · Taipei Times", sure="CONFIRMED", tag="KMT 11 · DPP 10"),
     dict(num=5, scene="swiss", loc="BERN, SWITZERLAND · REFERENDUMS", color=(43, 110, 90),
          head="Swiss vote to ease arms exports",
@@ -535,14 +538,22 @@ def draw_panel(d, x, y, w, h, p, big=False):
         if text_w(p["loc"], lf) <= w - 12:
             break
     d.text((x + 6, y + 69), p["loc"], font=lf, fill=p["color"])
-    # headline, up to 3 lines
+    # headline, up to 3 lines (2 in the big panels, where a WHY line follows)
     hf = F_BOLD(13)
     draw_wrapped(d, (x + 6, y + 84), p["head"], hf, w - 12, INK,
-                 leading=15, max_lines=3)
-    # body, up to 3 lines
+                 leading=15, max_lines=2 if big else 3)
+    # body
     bf = F_SANS(10)
-    draw_wrapped(d, (x + 6, y + 130), p["body"], bf, w - 12,
-                 (60, 58, 52), leading=12, max_lines=3)
+    if big:
+        draw_wrapped(d, (x + 6, y + 116), p["body"], bf, w - 12,
+                     (60, 58, 52), leading=12, max_lines=2)
+        d.text((x + 6, y + 142), "WHY IT MATTERS", font=F_BOLD(8), fill=RED)
+        wf = F_SERIF(10)
+        draw_wrapped(d, (x + 6, y + 153), p["why"], wf, w - 12, INK,
+                     leading=11, max_lines=1)
+    else:
+        draw_wrapped(d, (x + 6, y + 130), p["body"], bf, w - 12,
+                     (60, 58, 52), leading=12, max_lines=3)
     # source + SOURCE CHECK chip
     sf = F_SANS(8)
     d.text((x + 6, y + h - 13), p["src"], font=sf, fill=GREY)
@@ -643,7 +654,7 @@ PINS = [
 
 MAP_LEGEND = [
     "1 Madrid · 2 Hormuz · 3 Kyiv · 4 Taipei · 5 Bern · 6 Bologna · 7 Lusail",
-    "8 Inner Mongolia · 9 DR Congo · 10 Vienna · 11 Kohlu · 12 W. Kordofan · 13 Tirana",
+    "8 Mongolia · 9 DR Congo · 10 Vienna · 11 Kohlu · 12 W. Kordofan · 13 Tirana",
 ]
 
 
@@ -685,12 +696,12 @@ def draw_also(d):
         d.text((tx, ly), "— " + text, font=bf, fill=(60, 58, 52))
         sx = tx + text_w("— " + text, bf) + 3
         d.text((sx, ly), "(" + src + ")", font=bf, fill=GREY)
-    draw_map(d, 648, 752, 362, 150)
-    lf = F_SANS(8)
-    ly = 908
+    draw_map(d, 648, 752, 362, 156)
+    lf = F_SANS(9)
+    ly = 912
     for line in MAP_LEGEND:
         d.text((648, ly), line, font=lf, fill=(60, 58, 52))
-        ly += 12
+        ly += 13
 
 
 def draw_bottom(d):
@@ -712,7 +723,7 @@ def build():
     xs = [14, 214, 414, 614, 814]
     ys = [172, 359, 546]
     for i in range(3):
-        draw_panel(d, xs[i], ys[0], 194, 182, PANELS[i])
+        draw_panel(d, xs[i], ys[0], 194, 182, PANELS[i], big=True)
     draw_numbers(d, xs[3], ys[0], 394, 182)
     # rows 2 and 3: panels 4-13
     for i in range(5):

@@ -407,12 +407,12 @@ PANELS = [
          why="The Gulf's only outlet to the sea.",
          src="IRGC · Tasnim · Reuters", sure="CLAIM", tag="2 TANKERS · CLAIM"),
     dict(num=3, scene="kyiv", loc="KYIV · WAR & DIPLOMACY", color=(43, 76, 126),
-         head="Zelensky: ready for a truce on the current line",
+         head="Zelensky: a truce where the armies stand",
          body="Stop where we stand, then talk. 140 drones overnight; 101 downed.",
          why="Kyiv's first offer of a freeze.",
          src="Al Jazeera · Ukraine Air Force", sure="CONFIRMED", tag="TRUCE OFFER"),
     dict(num=4, scene="taipei", loc="TAIPEI, TAIWAN · ELECTION", color=(150, 60, 120),
-         head="Final count: KMT keeps Taipei, DPP doubles up",
+         head="DPP doubles its haul; KMT keeps Taipei",
          body="Count confirmed Sunday: KMT 11 of 22, DPP 10. Nuclear vote passes, 7,434,677 yes.",
          src="CEC · Taipei Times", sure="CONFIRMED", tag="KMT 11 · DPP 10"),
     dict(num=5, scene="swiss", loc="BERN, SWITZERLAND · REFERENDUMS", color=(43, 110, 90),
@@ -420,31 +420,31 @@ PANELS = [
          body="54.3% back easing the war-materiel law; fireworks curbed 59.8%. The pension VAT rise fails.",
          src="Swissinfo · AFP", sure="OFFICIAL", tag="54.3% YES"),
     dict(num=6, scene="tennis", loc="BOLOGNA, ITALY · TENNIS", color=(43, 110, 90),
-         head="Italy make it four Davis Cups in a row",
+         head="Italy take a fourth straight Davis Cup",
          body="Hosts beat Spain 2–1; Musetti and Vavassori take the deciding doubles 6–2, 7–5.",
          src="Reuters · ATP", sure="CONFIRMED", tag="4TH IN A ROW"),
     dict(num=7, scene="f1", loc="LUSAIL, QATAR · FORMULA 1", color=(28, 43, 74),
-         head="Antonelli wins Qatar Grand Prix",
+         head="Antonelli wins in Qatar as debris hits Russell",
          body="10th win of the season for the new champion. Russell 2nd after debris; Piastri 3rd.",
          src="Reuters · Formula 1", sure="CONFIRMED", tag="10TH WIN"),
     dict(num=8, scene="space", loc="INNER MONGOLIA · SPACE", color=(28, 43, 74),
-         head="First foreign astronaut comes home",
+         head="Tiangong's first foreign guest comes home",
          body="Shenzhou-23 lands 21:21 UTC with Pakistani Muhammad Zeeshan Ali, the first foreign visitor to Tiangong.",
          src="Xinhua · Reuters", sure="OFFICIAL", tag="21:21 UTC"),
     dict(num=9, scene="ebola", loc="DR CONGO · HEALTH", color=(120, 60, 40),
-         head="Ebola deaths pass 6,000 in DR Congo",
+         head="DR Congo Ebola toll passes 6,000",
          body="Government count: 6,025 dead, 12,254 cases in eight provinces. The worst outbreak on record.",
          src="Govt data · Reuters", sure="OFFICIAL", tag="6,025 DEAD"),
     dict(num=10, scene="opec", loc="VIENNA · ENERGY", color=(140, 90, 43),
-         head="OPEC+ puts off 2027 quotas to June",
+         head="OPEC+ leaves 2027 quotas undecided",
          body="No deal on 2027 levels; targets stay unchanged into Q1. Iraq challenged the capacity review.",
          src="OPEC · Reuters", sure="REPORTED", tag="NO 2027 DEAL"),
     dict(num=11, scene="kohlu", loc="KOHLU, PAKISTAN · ATTACK", color=(120, 60, 40),
-         head="Gunmen kill 11 coal miners",
+         head="11 coal miners shot dead in Kohlu",
          body="Two trucks ambushed in Kohlu; the miners were taken to the hills and shot. The drivers were freed.",
          src="Reuters · AP", sure="REPORTED", tag="11 KILLED"),
     dict(num=12, scene="sudan", loc="W. KORDOFAN, SUDAN · WAR", color=(120, 60, 40),
-         head="Drone strikes kill 14 civilians",
+         head="14 civilians killed in drone strikes",
          body="Eight in a car bound for market among the dead. Witnesses blame the army; it denies the charge.",
          src="Reuters · AP", sure="REPORTED", tag="14 DEAD"),
     dict(num=13, scene="tirana", loc="TIRANA, ALBANIA · PROTEST", color=(120, 60, 40),
@@ -465,9 +465,9 @@ NUMBERS = [
 
 ALSO = [
     (14, "AUSTRALIA", "Victoria: Coalition past 45, Wilson premier", "ABC"),
-    (15, "ISRAEL", "Netanyahu–Eisenkot talks end, no deal", "Reuters"),
+    (15, "ISRAEL", "Netanyahu–Eisenkot unity talks fail", "Reuters"),
     (16, "GAZA", "Israel backs US-led force pilot for Rafah", "France 24"),
-    (17, "YEMEN", "Coalition hits 24 Houthi targets", "Reuters"),
+    (17, "YEMEN", "24 Houthi targets hit by coalition", "Reuters"),
     (18, "SAUDI ARABIA", "Three Houthi missiles intercepted", "SPA"),
     (19, "PAKISTAN", "Troops to Saudi Arabia under pact", "AP"),
     (20, "ECUADOR", "Local polls amid floods; turnout 80%+", "Reuters"),
@@ -490,13 +490,13 @@ ALSO = [
     (37, "PHILIPPINES", "30 children lured to Russia", "Japan Times"),
     (38, "UKRAINE", "Kharkiv strike claim; 11 hurt", "Kyiv Independent"),
     (39, "N. ZEALAND", "Coalition one seat short", "Wire reports"),
-    (40, "URUGUAY", "Palmeiras win the Libertadores", "CONMEBOL"),
+    (40, "URUGUAY", "Libertadores goes to Palmeiras", "CONMEBOL"),
     (41, "ECUADOR", "El Niño floods kill 34 since August", "Reuters"),
     (42, "UKRAINE", "Strikes kill 5+; girl pulled from rubble", "Reuters"),
     (43, "RUSSIA", "Peskov: Europe hindering peace", "Reuters"),
     (44, "VATICAN", "Pope Leo XIV opens Advent", "Vatican News"),
     (45, "UK", "Benefits sites offline after hacking attempt", "DW"),
-    (46, "AUSTRALIA", "Bondi hero gets the Cross of Valour", "Reuters"),
+    (46, "AUSTRALIA", "Cross of Valour for Bondi hero", "Reuters"),
 ]
 
 CHIPS = [
@@ -593,8 +593,8 @@ def draw_masthead(d):
     tf2 = F_SERIF_TITLE(46)
     d.text(((W - text_w(title, tf2)) / 2, 50), title, font=tf2, fill=INK)
     # subtitle
-    sub = ("Spain's right wins power · Iran claims two tankers mined in Hormuz · "
-           "Zelensky offers a front-line truce")
+    sub = ("Right takes Spain as Sánchez concedes · Two tankers hit mines in "
+           "Hormuz, Iran's Guards say · Zelensky offers a truce on the line")
     sf = F_SERIF(15)
     d.text(((W - text_w(sub, sf)) / 2, 100), sub, font=sf, fill=RED_DARK)
     # chips
@@ -679,9 +679,9 @@ def draw_map(d, x, y, w, h):
 
 def draw_also(d):
     tf = F_BOLD(12)
-    d.text((14, 734), "ALSO ON SUNDAY 29 NOVEMBER — 33 MORE STORIES, BY REGION",
+    d.text((14, 734), "MORE FROM SUNDAY 29 NOVEMBER — 33 STORIES, BY REGION",
            font=tf, fill=INK)
-    d.text((648, 734), "ON THE MAP — pins = pictured stories", font=tf, fill=INK)
+    d.text((648, 734), "ON THE MAP — numbers match the pictured stories", font=tf, fill=INK)
     nf = F_BOLD(9)
     rf = F_BOLD(9)
     bf = F_SANS(9)

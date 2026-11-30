@@ -9,10 +9,10 @@ world news in one image.
 
 - **Image:** `entry.png` — 1024×1024 PNG, 46 verified stories across 11 regions:
   13 pictured stories with code-drawn flat-vector scenes (Spain's right wins
-  the election, the Hormuz tanker claim, Zelensky's front-line truce offer,
-  Taiwan's final count, Swiss referendums, Italy's fourth Davis Cup, Antonelli's
-  Qatar GP win, Shenzhou-23 bringing home the first foreign astronaut, DR Congo
-  Ebola passing 6,000 deaths, OPEC+ deferring its 2027 quotas, the Kohlu miners
+  the election, the Hormuz tanker claim, Zelensky's truce offer,
+  Taiwan's final count, Swiss referendums, Italy's fourth straight Davis Cup,
+  Antonelli's Qatar win, Shenzhou-23 bringing home Tiangong's first foreign
+  guest, the DR Congo Ebola toll passing 6,000, OPEC+ deferring its 2027 quotas, the Kohlu miners
   killed, Sudan drone strikes, Tirana's second day of clashes), a Sunday-in-Numbers
   box, a UTC timeline, 33 more stories by region, a world map with 13 numbered
   pins, a date-check box, and a SOURCE CHECK legend. Every scene here is a drawing.
